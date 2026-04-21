@@ -1,0 +1,14 @@
+include README.md
+include LICENSE
+include requirements.txt
+include requirements-dev.txt
+include requirements_api.txt
+include MANIFEST.in
+recursive-include src *.py
+recursive-include config *.yaml
+recursive-include data *.csv *.json
+recursive-include templates *.html *.css
+recursive-include model *.pkl *.json
+recursive-include scripts *.py
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]

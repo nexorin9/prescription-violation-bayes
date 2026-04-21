@@ -1,0 +1,130 @@
+# Application Configuration for Prescription Violation System
+# 药师处方违规概率贝叶斯反推与合规建议系统
+
+app:
+  name: "prescription-violation-bayes"
+  version: "1.0.0"
+  description: "药师处方违规概率贝叶斯反推与合规建议系统"
+
+# Model configuration
+model:
+  # Default model paths
+  model_path: "model/prescription_model.pkl"
+  scaler_path: "model/prescription_model_scaler.pkl"
+  feature_encoder_path: "model/feature_encoder.pkl"
+
+  # Prediction thresholds
+  thresholds:
+    high_risk_probability: 0.5  # Probability above which a prescription is considered high risk
+    critical_severity: "critical"  # Severity level considered critical
+
+  # Model behavior
+  behavior:
+    skip_advice_on_error: true  # Continue without compliance advice if generation fails
+    use_scaler: true  # Whether to use feature scaling
+
+# Rule engine configuration
+rules:
+  # Rule configuration directory
+  config_dir: "config"
+
+  # Rule files
+  rule_files:
+    medical_rules: "config/medical_rules.yaml"
+    drug_interactions: "config/drug_interactions.yaml"
+    dosage_limits: "config/dosage_limits.yaml"
+
+  # Rule checking behavior
+  behavior:
+    stop_on_first_critical: false  # Stop checking after finding a critical violation
+    include_warnings: true  # Include low severity warnings in output
+
+# Data configuration
+data:
+  # Data directories
+  data_dir: "data"
+  examples_dir: "data/examples"
+  output_dir: "data/output"
+
+  # Supported formats
+  input_formats:
+    - "json"
+    - "csv"
+
+  # Output format
+  output:
+    default_format: "json"  # json, csv, html, cli
+    include_timestamp: true
+    pretty_print: true
+
+# Logging configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file:
+    enabled: true
+    path: "logs/app.log"
+    max_bytes: 10485760  # 10MB
+    backup_count: 5
+  console:
+    enabled: true
+    colorize: true
+
+# API configuration (for FastAPI server)
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+  workers: 1
+  cors:
+    enabled: true
+    origins:
+      - "*"
+
+# CLI configuration
+cli:
+  # Output preferences
+  output:
+    colorize: true
+    show_timestamp: false
+    verbose: false
+    show_probability_bar: true
+
+  # Report settings
+  reports:
+    html_template: "templates/report_template.html"
+    export_formats:
+      - "json"
+      - "html"
+      - "cli"
+
+# Compliance advisor configuration
+compliance:
+  # Counterfactual engine settings
+  counterfactual:
+    max_candidates: 100  # Maximum number of candidate modifications to consider
+    min_probability_improvement: 0.1  # Minimum probability improvement to suggest
+
+  # Advice generation
+  advice:
+    max_suggestions: 5  # Maximum number of suggestions per violation
+    include_alternatives: true
+    explain_reasoning: true
+
+# Performance settings
+performance:
+  # Parallel processing
+  parallel:
+    enabled: false
+    max_workers: 4
+
+  # Caching
+  cache:
+    enabled: true
+    ttl: 3600  # seconds
+
+# Development settings
+development:
+  debug: false
+  trace_errors: true
+  log_sql: false

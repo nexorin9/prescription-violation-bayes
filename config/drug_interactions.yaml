@@ -1,0 +1,145 @@
+# 药品互斥对列表
+# 格式：drug_a 与 drug_b 不可联用
+
+interactions:
+  - id: "INT_001"
+    category: "心血管系统"
+    drugs:
+      - code: "C09AA"
+        name: "ACEI类"
+        examples: ["卡托普利", "依那普利", "贝那普利"]
+      - code: "C09CA"
+        name: "ARB类"
+        examples: ["氯沙坦", "缬沙坦", "厄贝沙坦"]
+    risk: "高血钾"
+    severity: "high"
+    management: "监测血钾，必要时加用排钾利尿剂或换药"
+
+  - id: "INT_002"
+    category: "抗凝抗血小板"
+    drugs:
+      - code: "B01AA"
+        name: "华法林"
+      - code: "M01AB"
+        name: "NSAIDs"
+        examples: ["布洛芬", "萘普生"]
+    risk: "消化道出血"
+    severity: "high"
+    management: "避免联用，必要时加用PPI保护胃黏膜"
+
+  - id: "INT_003"
+    category: "糖尿病用药"
+    drugs:
+      - code: "A10A"
+        name: "胰岛素"
+      - code: "C07AA"
+        name: "非选择性β阻滞剂"
+        examples: ["普萘洛尔"]
+    risk: "低血糖症状被掩盖"
+    severity: "medium"
+    management: "加强血糖监测，尤其是老年患者"
+
+  - id: "INT_004"
+    category: "抗肿瘤/免疫"
+    drugs:
+      - code: "L01BA01"
+        name: "甲氨蝶呤"
+      - code: "N02BA01"
+        name: "阿司匹林"
+    risk: "甲氨蝶呤毒性增加"
+    severity: "critical"
+    management: "阿司匹林降低甲氨蝶呤清除，监测血常规，必要时减量"
+
+  - id: "INT_005"
+    category: "抗菌药物"
+    drugs:
+      - code: "J01MA"
+        name: "氟喹诺酮类"
+        examples: ["左氧氟沙星", "莫西沙星"]
+      - code: "A02AB"
+        name: "铝制剂"
+        examples: ["氢氧化铝"]
+    risk: "形成络合物吸收降低"
+    severity: "medium"
+    management: "间隔2小时服用"
+
+  - id: "INT_006"
+    category: "抗菌药物"
+    drugs:
+      - code: "J01MA"
+        name: "氟喹诺酮类"
+      - code: "A02AC"
+        name: "镁制剂"
+        examples: ["氢氧化镁", "氧化镁"]
+    risk: "形成络合物吸收降低"
+    severity: "medium"
+    management: "间隔2小时服用"
+
+  - id: "INT_007"
+    category: "中枢神经系统"
+    drugs:
+      - code: "N05BA"
+        name: "苯二氮䓬类"
+        examples: ["地西泮", "氯硝西泮"]
+      - code: "N05CF"
+        name: "Z类催眠药"
+        examples: ["唑吡坦", "佐匹克隆"]
+    risk: "过度镇静、呼吸抑制"
+    severity: "high"
+    management: "避免联用，尤其是老年人"
+
+  - id: "INT_008"
+    category: "消化系统"
+    drugs:
+      - code: "A02AB"
+        name: "铝制剂"
+      - code: "A02AX"
+        name: "其他抗酸药"
+    risk: "影响其他药物吸收"
+    severity: "low"
+    management: "分开服用，间隔1-2小时"
+
+  - id: "INT_009"
+    category: "他汀类"
+    drugs:
+      - code: "C10AA"
+        name: "他汀类"
+        examples: ["辛伐他汀", "阿托伐他汀", "瑞舒伐他汀"]
+      - code: "J05AB"
+        name: "抗病毒药"
+        examples: ["洛匹那韦", "利托那韦"]
+    risk: "横纹肌溶解风险增加"
+    severity: "critical"
+    management: "避免联用，必要时更换为不经CYP3A4代谢的他汀"
+
+  - id: "INT_010"
+    category: "糖皮质激素"
+    drugs:
+      - code: "H02AB"
+        name: "糖皮质激素"
+        examples: ["地塞米松", "甲泼尼龙", "泼尼松"]
+      - code: "A10BA02"
+        name: "二甲双胍"
+    risk: "血糖控制恶化"
+    severity: "medium"
+    management: "加强血糖监测，调整降糖药剂量"
+
+# 同类药品叠加规则（同药理作用不可叠加）
+same_class_exclusions:
+  - category: "质子泵抑制剂"
+    drugs: ["A02BC01", "A02BC02", "A02BC03", "A02BC05"]
+    names: ["奥美拉唑", "兰索拉唑", "泮托拉唑", "艾司奥美拉唑"]
+    rule: "同一药理作用不可叠加使用"
+    severity: "medium"
+
+  - category: "他汀类"
+    drugs: ["C10AA01", "C10AA02", "C10AA03", "C10AA04", "C10AA05"]
+    names: ["辛伐他汀", "洛伐他汀", "普伐他汀", "氟伐他汀", "阿托伐他汀"]
+    rule: "同类药品不叠加使用"
+    severity: "medium"
+
+  - category: "ACEI/ARB"
+    drugs: ["C09AA", "C09CA", "C09BA", "C09BB", "C09DB"]
+    names: ["ACEI类", "ARB类"]
+    rule: "ACEI与ARB不联用"
+    severity: "high"

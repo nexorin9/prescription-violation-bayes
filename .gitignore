@@ -1,0 +1,55 @@
+# Environment
+.env
+.venv
+venv/
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Node.js
+node_modules/
+.npm
+.yarn
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and temp
+logs/
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Project specific
+data/
+model/
+*.pkl
+*.joblib
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Round metadata (not for publishing)
+score.json
+progress.txt

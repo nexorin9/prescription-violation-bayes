@@ -1,0 +1,7 @@
+# FastAPI Web Service Dependencies
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+pydantic>=2.0.0
+
+# Optional: for interactive API docs
+# httpx>=0.24.0  # for testing

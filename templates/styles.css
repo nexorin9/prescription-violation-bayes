@@ -1,0 +1,364 @@
+/* Report Template Styles - 处方违规风险评估报告样式 */
+
+/* 颜色变量 */
+:root {
+    --primary-color: #1a73e8;
+    --primary-dark: #0d47a1;
+    --success-color: #1e8e3e;
+    --warning-color: #f9ab00;
+    --danger-color: #c5221f;
+    --bg-color: #f5f7fa;
+    --card-bg: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+    --border-color: #e8f0fe;
+}
+
+/* 通用样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 头部样式 */
+.header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header .subtitle {
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+/* 网格布局 */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* 卡片样式 */
+.card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* 概率仪表盘 */
+.gauge-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.gauge {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.gauge-bg {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 20;
+}
+
+.gauge-fill {
+    fill: none;
+    stroke-width: 20;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dashoffset 1s ease-in-out, stroke 0.3s ease;
+}
+
+.gauge-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.gauge-value {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.gauge-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.gauge-legend {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.risk-level {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.risk-low { background: #e6f4ea; color: var(--success-color); }
+.risk-medium { background: #fef7e0; color: #b06000; }
+.risk-high { background: #fce8e6; color: var(--danger-color); }
+
+/* 患者信息 */
+.patient-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.info-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.info-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* 违规列表 */
+.violation-list {
+    list-style: none;
+}
+
+.violation-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid;
+}
+
+.violation-item.critical { border-left-color: var(--danger-color); }
+.violation-item.warning { border-left-color: var(--warning-color); }
+.violation-item.info { border-left-color: var(--primary-color); }
+
+.violation-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.violation-icon.critical { background: #fce8e6; color: var(--danger-color); }
+.violation-icon.warning { background: #fef7e0; color: var(--warning-color); }
+.violation-icon.info { background: var(--border-color); color: var(--primary-color); }
+
+.violation-content {
+    flex: 1;
+}
+
+.violation-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.violation-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.violation-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.no-violations {
+    text-align: center;
+    padding: 40px;
+    color: var(--success-color);
+    background: #e6f4ea;
+    border-radius: 8px;
+}
+
+.no-violations-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+/* 建议卡片 */
+.advice-list {
+    list-style: none;
+}
+
+.advice-item {
+    padding: 16px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--border-color) 0%, #d2e3fc 100%);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.advice-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.advice-icon {
+    width: 24px;
+    height: 24px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    margin-right: 8px;
+}
+
+.advice-title {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.advice-probability {
+    display: inline-block;
+    padding: 2px 8px;
+    background: white;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--success-color);
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.advice-content {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-left: 32px;
+}
+
+.advice-detail {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    margin-left: 32px;
+    padding: 8px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 4px;
+}
+
+/* 处方明细 */
+.prescription-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.detail-item {
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.detail-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.detail-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* 页脚 */
+.footer {
+    text-align: center;
+    margin-top: 24px;
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* 响应式 */
+@media print {
+    body { background: white; }
+    .card { box-shadow: none; border: 1px solid #e0e0e0; }
+}
+
+@media (max-width: 768px) {
+    .grid { grid-template-columns: 1fr; }
+    .prescription-details { grid-template-columns: repeat(2, 1fr); }
+}

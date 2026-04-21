@@ -1,0 +1,327 @@
+# 剂量限制表
+# 定义各类药品的剂量上下限、标准剂量、频次等
+
+dosage_limits:
+  # ========== 心血管系统 ==========
+  - drug_code: "B01AC04"
+    drug_name: "氯吡格雷"
+    category: "抗血小板药"
+    min_single_dose: 50
+    max_single_dose: 75
+    min_daily_dose: 50
+    max_daily_dose: 75
+    unit: "mg"
+    standard_dose: 75
+    standard_frequency: "QD"
+    route: "口服"
+    renal_adjustment:
+      egfr_less_than_30: "禁用或减量"
+      notes: "CYP2C19慢代谢型需调整剂量"
+
+  - drug_code: "C10AA05"
+    drug_name: "阿托伐他汀"
+    category: "他汀类"
+    min_single_dose: 10
+    max_single_dose: 80
+    min_daily_dose: 10
+    max_daily_dose: 80
+    unit: "mg"
+    standard_dose: 20
+    standard_frequency: "QN"
+    route: "口服"
+    notes: "根据LDL-C水平调整，最大80mg/日"
+
+  - drug_code: "C01AA05"
+    drug_name: "地高辛"
+    category: "强心药"
+    min_single_dose: 0.0625
+    max_single_dose: 0.5
+    min_daily_dose: 0.0625
+    max_daily_dose: 0.25
+    unit: "mg"
+    standard_dose: 0.125
+    standard_frequency: "QD"
+    route: "口服"
+    narrow_therapeutic_window: true
+    notes: "安全剂量窗窄，0.125-0.25mg QD，老年人0.125mg"
+    monitoring: "血药浓度监测，有效浓度0.5-2.0ng/mL"
+
+  - drug_code: "C09AA"
+    drug_name: "卡托普利"
+    category: "ACEI"
+    min_single_dose: 12.5
+    max_single_dose: 50
+    min_daily_dose: 25
+    max_daily_dose: 150
+    unit: "mg"
+    standard_dose: 25
+    standard_frequency: "BID-TID"
+    route: "口服"
+
+  - drug_code: "C09CA03"
+    drug_name: "缬沙坦"
+    category: "ARB"
+    min_single_dose: 80
+    max_single_dose: 320
+    min_daily_dose: 80
+    max_daily_dose: 320
+    unit: "mg"
+    standard_dose: 80
+    standard_frequency: "QD"
+    route: "口服"
+
+  # ========== 糖尿病用药 ==========
+  - drug_code: "A10BA02"
+    drug_name: "二甲双胍"
+    category: "双胍类"
+    min_single_dose: 250
+    max_single_dose: 850
+    min_daily_dose: 500
+    max_daily_dose: 2550
+    unit: "mg"
+    standard_dose: 500
+    standard_frequency: "BID-TID"
+    route: "口服"
+    renal_adjustment:
+      egfr_45_60: "最大1500mg/日"
+      egfr_30_45: "最大1000mg/日"
+      egfr_less_than_30: "禁用"
+    notes: "随餐服用，减少胃肠道反应"
+
+  - drug_code: "A10BH02"
+    drug_name: "西格列汀"
+    category: "DPP-4抑制剂"
+    min_single_dose: 100
+    max_single_dose: 100
+    min_daily_dose: 100
+    max_daily_dose: 100
+    unit: "mg"
+    standard_dose: 100
+    standard_frequency: "QD"
+    route: "口服"
+    renal_adjustment:
+      egfr_less_than_45: "50mg QD"
+      egfr_less_than_30: "25mg QD"
+
+  - drug_code: "A10A"
+    drug_name: "胰岛素"
+    category: "降糖药"
+    min_single_dose: 2
+    max_single_dose: 100
+    unit: "IU"
+    route: "皮下注射"
+    notes: "个体化剂量，根据血糖调整"
+    types:
+      - type: "速效"
+        onset: "5-15min"
+        peak: "1-2h"
+        duration: "3-5h"
+      - type: "短效"
+        onset: "30min"
+        peak: "2-4h"
+        duration: "6-8h"
+      - type: "中效"
+        onset: "1-2h"
+        peak: "4-8h"
+        duration: "12-18h"
+      - type: "长效"
+        onset: "1-2h"
+        peak: "无明显峰"
+        duration: "20-24h"
+
+  # ========== 抗菌药物 ==========
+  - drug_code: "J01MA02"
+    drug_name: "左氧氟沙星"
+    category: "氟喹诺酮类"
+    min_single_dose: 250
+    max_single_dose: 750
+    min_daily_dose: 250
+    max_daily_dose: 750
+    unit: "mg"
+    standard_dose: 500
+    standard_frequency: "QD"
+    route: "口服/静滴"
+    renal_adjustment:
+      egfr_less_than_50: "减量或延长给药间隔"
+      egfr_less_than_20: "250mg Q48h"
+
+  - drug_code: "J01CR02"
+    drug_name: "阿莫西林克拉维酸钾"
+    category: "青霉素类复方"
+    min_single_dose: 312.5
+    max_single_dose: 2000
+    min_daily_dose: 625
+    max_daily_dose: 6000
+    unit: "mg"
+    standard_dose: 1000
+    standard_frequency: "Q8h-Q12h"
+    route: "口服/静滴"
+
+  - drug_code: "J01DD62"
+    drug_name: "头孢曲松他唑巴坦"
+    category: "头孢类复方"
+    min_single_dose: 1000
+    max_single_dose: 4000
+    min_daily_dose: 2000
+    max_daily_dose: 4000
+    unit: "mg"
+    standard_dose: 2000
+    standard_frequency: "Q12h"
+    route: "静滴"
+
+  # ========== 消化系统 ==========
+  - drug_code: "A02BC01"
+    drug_name: "奥美拉唑"
+    category: "质子泵抑制剂"
+    min_single_dose: 10
+    max_single_dose: 40
+    min_daily_dose: 20
+    max_daily_dose: 80
+    unit: "mg"
+    standard_dose: 20
+    standard_frequency: "QD-BID"
+    route: "口服/静注"
+    notes: "活动性出血时可用静注，消化性溃疡疗程4-8周"
+
+  - drug_code: "A02BA03"
+    drug_name: "法莫替丁"
+    category: "H2受体拮抗剂"
+    min_single_dose: 20
+    max_single_dose: 40
+    min_daily_dose: 40
+    max_daily_dose: 80
+    unit: "mg"
+    standard_dose: 20
+    standard_frequency: "BID"
+    route: "口服/静注"
+
+  # ========== 镇痛/抗炎 ==========
+  - drug_code: "N02BE01"
+    drug_name: "对乙酰氨基酚"
+    category: "解热镇痛药"
+    min_single_dose: 250
+    max_single_dose: 1000
+    min_daily_dose: 1000
+    max_daily_dose: 4000
+    unit: "mg"
+    standard_dose: 500
+    standard_frequency: "Q4-6h"
+    route: "口服/直肠"
+    hepatic_adjustment:
+      severe: "禁用或最大1000mg/日"
+    notes: "24小时不超过4g，疗程不超过10天"
+
+  - drug_code: "M01AB01"
+    drug_name: "吲哚美辛"
+    category: "NSAIDs"
+    min_single_dose: 25
+    max_single_dose: 50
+    min_daily_dose: 75
+    max_daily_dose: 150
+    unit: "mg"
+    standard_dose: 25
+    standard_frequency: "TID"
+    route: "口服/外用/栓剂"
+    notes: "注意消化道和肾损害，24小时不超过150mg"
+
+  # ========== 呼吸系统 ==========
+  - drug_code: "R03DC03"
+    drug_name: "孟鲁司特"
+    category: "白三烯受体拮抗剂"
+    min_single_dose: 4
+    max_single_dose: 10
+    min_daily_dose: 4
+    max_daily_dose: 10
+    unit: "mg"
+    standard_dose: 10
+    standard_frequency: "QN"
+    route: "口服"
+    notes: "哮喘预防和长期治疗，睡前服用"
+
+  - drug_code: "R03BA02"
+    drug_name: "布地奈德"
+    category: "吸入糖皮质激素"
+    min_single_dose: 100
+    max_single_dose: 800
+    min_daily_dose: 200
+    max_daily_dose: 1600
+    unit: "μg"
+    standard_dose: 200
+    standard_frequency: "BID"
+    route: "吸入"
+    notes: "根据哮喘严重程度调整剂量，吸入后漱口"
+
+  # ========== 神经系统 ==========
+  - drug_code: "N03AX16"
+    drug_name: "普瑞巴林"
+    category: "抗癫痫药/镇痛药"
+    min_single_dose: 75
+    max_single_dose: 300
+    min_daily_dose: 150
+    max_daily_dose: 600
+    unit: "mg"
+    standard_dose: 75
+    standard_frequency: "BID-TID"
+    route: "口服"
+    renal_adjustment:
+      egfr_less_than_60: "需调整剂量"
+      egfr_less_than_30: "禁用"
+
+  - drug_code: "N05AH03"
+    drug_name: "奥氮平"
+    category: "抗精神病药"
+    min_single_dose: 2.5
+    max_single_dose: 20
+    min_daily_dose: 5
+    max_daily_dose: 20
+    unit: "mg"
+    standard_dose: 10
+    standard_frequency: "QN"
+    route: "口服"
+    notes: "老年人起始2.5-5mg，注意体位性低血压"
+
+  # ========== 甲状腺/代谢 ==========
+  - drug_code: "H03AA01"
+    drug_name: "左甲状腺素"
+    category: "甲状腺激素"
+    min_single_dose: 25
+    max_single_dose: 200
+    min_daily_dose: 25
+    max_daily_dose: 200
+    unit: "μg"
+    standard_dose: 50
+    standard_frequency: "QD"
+    route: "口服"
+    notes: "空腹服用，与铁钙间隔2小时，定期监测TSH"
+
+# 特殊人群剂量调整
+special_population_dosing:
+  elderly:
+    default_adjustment: "减少20-30%"
+    drugs_require_attention:
+      - drug_code: "N05AH03"
+        drug_name: "奥氮平"
+        concern: "镇静、体位性低血压、跌倒"
+      - drug_code: "B01AA"
+        drug_name: "华法林"
+        concern: "出血风险增加"
+      - drug_code: "C07AA"
+        drug_name: "普萘洛尔"
+        concern: "心动过缓"
+
+  renal_impaired:
+    adjustment_formula: "根据eGFR调整"
+    drugs_require_attention:
+      - drug_code: "A10BA02"
+        drug_name: "二甲双胍"
+        egfr_warning: 45
+        egfr_max_dose:
+          "45-60": 1500
+          "30-45": 1000
+          "<30": "禁用"
+      - drug_code: "B01AC04"
+        drug_name: "氯吡格雷"
+        egfr_warning: 30
+      - drug_code: "J01MA02"
+        drug_name: "左氧氟沙星"
+        egfr_warning: 50

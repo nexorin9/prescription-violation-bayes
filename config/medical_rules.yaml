@@ -1,0 +1,272 @@
+# 医保审核规则配置
+# 覆盖药品互斥、剂量限制、途径禁忌、诊断-药品禁忌、时间窗口互斥等常见规则
+
+version: "1.0"
+description: "基本医保审核规则"
+
+# 规则类型：drug_interaction（药品互斥）、dosage_limit（剂量限制）、
+# route_contraindication（途径禁忌）、diagnosis_drug_contraindication（诊断-药品禁忌）、
+# time_window_exclusion（时间窗口互斥）
+
+rules:
+  # ========== 药品-药品互斥规则 ==========
+  - id: "DI_001"
+    type: "drug_interaction"
+    severity: "high"
+    description: "ACEI与保钾利尿剂联用可能导致高血钾"
+    drugs:
+      - ["C09AA", "C09BA"]  # ACEI类 / ACEI+利尿剂复方
+      - ["C09CA"]           # ARB类（保钾方向）
+    interaction_type: "hyperkalemia_risk"
+    recommendation: "避免联用，或密切监测血钾"
+
+  - id: "DI_002"
+    type: "drug_interaction"
+    severity: "high"
+    description: "华法林与NSAIDs联用增加出血风险"
+    drugs:
+      - ["B01AA"]           # 华法林
+      - ["M01AB", "M01AC", "M01AE"]  # NSAIDs
+    interaction_type: "bleeding_risk"
+    recommendation: "避免联用，或加用胃黏膜保护剂"
+
+  - id: "DI_003"
+    type: "drug_interaction"
+    severity: "medium"
+    description: "β受体阻滞剂与胰岛素联用可能掩盖低血糖症状"
+    drugs:
+      - ["C07AA"]           # β受体阻滞剂（非选择性）
+      - ["A10A", "A10B"]    # 胰岛素/降糖药
+    interaction_type: "hypoglycemia_masking"
+    recommendation: "密切监测血糖，注意低血糖表现"
+
+  - id: "DI_004"
+    type: "drug_interaction"
+    severity: "critical"
+    description: "阿司匹林与甲氨蝶呤联用增加甲氨蝶呤毒性"
+    drugs:
+      - ["N02BA01"]         # 阿司匹林
+      - ["L01BA01"]         # 甲氨蝶呤
+    interaction_type: "methotrexate_toxicity"
+    recommendation: "降低甲氨蝶呤剂量，密切监测血常规"
+
+  - id: "DI_005"
+    type: "drug_interaction"
+    severity: "high"
+    description: "氟喹诺酮类与金属离子制剂形成络合物"
+    drugs:
+      - ["J01MA"]           # 氟喹诺酮类
+      - ["A02AB", "A02AC"]  # 铝/镁制剂
+    interaction_type: "chelation"
+    recommendation: "间隔2小时服用"
+
+  # ========== 药品-剂量上限规则 ==========
+  - id: "DL_001"
+    type: "dosage_limit"
+    severity: "high"
+    description: "氯吡格雷日剂量不超过75mg"
+    drug_code: "B01AC04"
+    drug_name: "氯吡格雷"
+    min_daily_dose: 50
+    max_daily_dose: 75
+    unit: "mg"
+    standard_dose: 75
+    standard_frequency: "QD"
+    recommendation: "维持剂量75mg QD，急性期可首剂300mg"
+
+  - id: "DL_002"
+    type: "dosage_limit"
+    severity: "critical"
+    description: "二甲双胍日剂量不超过2550mg"
+    drug_code: "A10BA02"
+    drug_name: "二甲双胍"
+    min_daily_dose: 500
+    max_daily_dose: 2550
+    unit: "mg"
+    standard_dose: 1500
+    standard_frequency: "BID-TID"
+    recommendation: "从小剂量开始，逐渐加量，最大2550mg/日"
+
+  - id: "DL_003"
+    type: "dosage_limit"
+    severity: "high"
+    description: "阿托伐他汀日剂量不超过80mg"
+    drug_code: "C10AA05"
+    drug_name: "阿托伐他汀"
+    min_daily_dose: 10
+    max_daily_dose: 80
+    unit: "mg"
+    standard_dose: 20
+    standard_frequency: "QN"
+    recommendation: "根据LDL-C水平调整，最大80mg/日"
+
+  - id: "DL_004"
+    type: "dosage_limit"
+    severity: "critical"
+    description: "地高辛安全剂量窗窄，须严格控制"
+    drug_code: "C01AA05"
+    drug_name: "地高辛"
+    min_daily_dose: 0.0625
+    max_daily_dose: 0.25
+    unit: "mg"
+    standard_dose: 0.125
+    standard_frequency: "QD"
+    recommendation: "0.125-0.25mg QD，老年人0.125mg QD，注意洋地黄中毒"
+
+  - id: "DL_005"
+    type: "dosage_limit"
+    severity: "high"
+    description: "茶碱类药物需监测血药浓度"
+    drug_code: "R03DA04"
+    drug_name: "茶碱"
+    min_daily_dose: 100
+    max_daily_dose: 600
+    unit: "mg"
+    standard_dose: 100
+    standard_frequency: "BID"
+    therapeutic_range: [10, 20]  # μg/mL
+    recommendation: "从小剂量开始，逐渐加量，监测血药浓度"
+
+  # ========== 药品-途径禁忌规则 ==========
+  - id: "RC_001"
+    type: "route_contraindication"
+    severity: "critical"
+    description: "胰岛素只能皮下注射，禁止静脉注射（除非是特定剂型）"
+    drug_code: "A10A"
+    allowed_routes: ["SC", "皮下"]
+    forbidden_routes: ["IV", "静脉", "IM", "肌注"]
+    recommendation: "仅限皮下注射，注意注射部位轮换"
+
+  - id: "RC_002"
+    type: "route_contraindication"
+    severity: "high"
+    description: "氯化钾注射液禁止直接静脉推注"
+    drug_code: "B05XA01"
+    allowed_routes: ["IV drip", "静滴", "微量泵入"]
+    forbidden_routes: ["IV push", "静推", "bolus"]
+    recommendation: "必须稀释后静滴，浓度≤0.3%，速度≤0.75g/h"
+
+  - id: "RC_003"
+    type: "route_contraindication"
+    severity: "high"
+    description: "甲硝唑注射液不宜与某些溶液配伍"
+    drug_code: "J01XD01"
+    allowed_routes: ["IV drip", "静滴"]
+    forbidden_routes: []
+    incompatible_solutions: ["碱性溶液", "重金属盐", "青霉素钠"]
+    recommendation: "单独静滴，避免配伍"
+
+  # ========== 诊断-药品禁忌规则 ==========
+  - id: "DD_001"
+    type: "diagnosis_drug_contraindication"
+    severity: "critical"
+    description: "哮喘患者禁用非选择性β受体阻滞剂"
+    diagnosis_codes: ["J45", "J46"]  # 哮喘
+    diagnosis_names: ["支气管哮喘", "哮喘持续状态"]
+    forbidden_drugs:
+      - drug_code: "C07AA"
+        drug_name: "非选择性β受体阻滞剂"
+        examples: ["普萘洛尔", "噻吗洛尔"]
+    recommendation: "改用选择性β1受体阻滞剂或禁用β受体阻滞剂"
+
+  - id: "DD_002"
+    type: "diagnosis_drug_contraindication"
+    severity: "high"
+    description: "痛风患者禁用噻嗪类利尿剂"
+    diagnosis_codes: ["M10"]
+    diagnosis_names: ["痛风"]
+    forbidden_drugs:
+      - drug_code: "C03AA"
+        drug_name: "噻嗪类利尿剂"
+        examples: ["氢氯噻嗪", "吲达帕胺"]
+    recommendation: "改用其他类利尿剂"
+
+  - id: "DD_003"
+    type: "diagnosis_drug_contraindication"
+    severity: "high"
+    description: "活动性消化道出血禁用NSAIDs"
+    diagnosis_codes: ["K25", "K26", "K27", "K28"]  # 消化性溃疡
+    forbidden_drugs:
+      - drug_code: "M01AB"
+        drug_name: "NSAIDs"
+        examples: ["布洛芬", "萘普生", "双氯芬酸"]
+    recommendation: "禁用NSAIDs，改用其他镇痛药"
+
+  - id: "DD_004"
+    type: "diagnosis_drug_contraindication"
+    severity: "critical"
+    description: "孕妇禁用有致畸风险的药物（如维A酸、沙利度胺）"
+    special_population: "孕妇"
+    forbidden_drugs:
+      - drug_code: "D05BB02"
+        drug_name: "维A酸"
+        teratogenic: true
+      - drug_code: "L04AX02"
+        drug_name: "沙利度胺"
+        teratogenic: true
+    recommendation: "孕妇禁用，立即停药，更换为安全药物"
+
+  # ========== 时间窗口互斥规则 ==========
+  - id: "TW_001"
+    type: "time_window_exclusion"
+    severity: "medium"
+    description: "同类注射剂间隔需符合用药说明"
+    drug_category: "注射剂"
+    min_interval_hours: 6
+    max_daily_doses: 2
+    recommendation: "同类注射剂24小时内最多使用2次，间隔不少于6小时"
+
+  - id: "TW_002"
+    type: "time_window_exclusion"
+    severity: "high"
+    description: "抗菌药物使用前需有病原学检查或经验治疗依据"
+    drug_category: "抗菌药物"
+    requires_culture: false  # 允许经验治疗
+    requires_justification: true
+    recommendation: "尽可能在使用前留取培养，用药48-72小时后评估疗效"
+
+  - id: "TW_003"
+    type: "time_window_exclusion"
+    severity: "medium"
+    description: "同一药品不同规格不可同日叠加"
+    drug_category: "口服制剂"
+    max_same_drug_daily: 1
+    recommendation: "同一药品每日用药不超过说明书的最高剂量"
+
+# 特殊人群规则
+special_populations:
+  elderly:
+    age_threshold: 65
+    dose_adjustment: "通常减少20-30%"
+    high_risk_drugs:
+      - drug_code: "N05AH03"
+        drug_name: "奥氮平"
+        concern: "增加跌倒风险"
+      - drug_code: "B01AA"
+        drug_name: "华法林"
+        concern: "增加出血风险"
+
+  pediatric:
+    age_threshold: 14
+    weight_based_dosing: true
+    high_risk_drugs:
+      - drug_code: "N02BE01"
+        drug_name: "对乙酰氨基酚"
+        max_dose_per_kg: 75  # mg/kg/日
+
+  renal_impaired:
+    egfr_threshold: 60  # mL/min/1.73m²
+    dose_adjustment_required: true
+    drugs_need_adjustment:
+      - drug_code: "A10BA02"
+        drug_name: "二甲双胍"
+        egfr_warning: 45
+        egfr_contraindicated: 30
+
+# 全局配置
+global:
+  strict_mode: true
+  check_duplicates: true
+  check_interactions: true
+  check_dosage: true
+  check_contraindications: true
